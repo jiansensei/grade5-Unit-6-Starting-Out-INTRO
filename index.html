@@ -240,7 +240,7 @@
           ></h1>
         </div>
         <button id="btn-win" onclick="showPage('page-chest')">
-          CHOOSE A SNOWMAN
+          CHOOSE A CHEST
         </button>
         <button id="btn-next" class="hidden" onclick="checkGameOver()">
           NEXT QUESTION
@@ -319,7 +319,7 @@
 
       // DATA (May dagdag na 'hintText' sa bawat tanong)
       const questions = [
-         {
+        {
           j: "絵を見てください。ソフィアと家族はどこにいますか。",
           qNormal: "Look at the picture. Where is Sophia and her family at?",
           aNormal: "They are at a Japanese restaurant",
@@ -390,11 +390,19 @@
         },
         EVERYONE: {
           img: "everyone.png",
-          desc: "Everyone sits down<br>(全員が座る)",
+          desc: "Everyone is the champion. Everyone can sit down<br>(みんながチャンピオンです。全員が座る)",
         },
-         CHAMPION: {
+        CHAMPION: {
           img: "champion.png",
-          desc: "Everyone stands up except the person who answered<br>(答えた人以外は、全員が立つ)",
+          desc: "Congratulations! You are the champion.<br>(おめでとう！あなたがチャンピオンです。全員が座る)",
+        },
+        "GIRLS CHAMPION": {
+          img: "girlschampion.png",
+          desc: "All the girls are champion.<br>(女の子はみんなチャンピオンです。全員が座る)",
+        },
+        "BOYS CHAMPION": {
+          img: "boyschampion.png",
+          desc: "All the boys are champion.<br>(男の子はみんなチャンピオンです。全員が座る)",
         },
         // "REVERSE ROW": {
         //   img: "reverserow.png",
@@ -494,8 +502,14 @@
         const isLastQuestion =
           currentQCount >= totalQuestions || currentPool.length === 0;
         const keys = isLastQuestion
-          ? ["BOYS", "GIRLS", "CHAMPION", "EVERYONE"]
-          : Object.keys(rewards).filter((k) => k !== "EVERYONE" && k !== "CHAMPION");
+          ? ["BOYSCHAMPION", "GIRLSCHAMPION", "CHAMPION", "EVERYONE"]
+          : Object.keys(rewards).filter(
+              (k) =>
+                k !== "EVERYONE" &&
+                k !== "BOYSCHAMPION" &&
+                k !== "GIRLSCHAMPION" &&
+                k !== "CHAMPION",
+            );
         const randomKey = keys[Math.floor(Math.random() * keys.length)];
         const reward = rewards[randomKey];
 
